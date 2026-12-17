@@ -45,11 +45,11 @@ jobs:
 
       - name: Install dependencies
         if: steps.version_check.outputs.changed == 'true'
-        run: yarn install --immutable
+        run: npm ci
 
       - name: Build library
         if: steps.version_check.outputs.changed == 'true'
-        run: yarn build
+        run: npm run build
 
       - name: Publish package to NPM
         if: steps.version_check.outputs.changed == 'true'
