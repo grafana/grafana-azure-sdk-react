@@ -1,11 +1,14 @@
 import resolve from '@rollup/plugin-node-resolve';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import dts from 'rollup-plugin-dts';
 import esbuild from 'rollup-plugin-esbuild';
 import externals from 'rollup-plugin-node-externals';
 import pkg from './package.json' with { type: 'json' };
 
-const packagePath = './package.json';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const packagePath = path.join(__dirname, 'package.json');
 
 export default [
   {

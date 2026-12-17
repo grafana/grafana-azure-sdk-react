@@ -16,6 +16,13 @@ module.exports = {
         jsc: { parser: { syntax: 'typescript', tsx: true, decorators: false, dynamicImport: true } },
       },
     ],
+    '^.+\\.mjs$': [
+      '@swc/jest',
+      {
+        sourceMaps: true,
+        jsc: { parser: { syntax: 'ecmascript', dynamicImport: true } },
+      },
+    ],
   },
   transformIgnorePatterns: [],
   moduleNameMapper: { '\\.(css|less|sass|scss)$': '<rootDir>/src/tests/mock/styleMock.js' },
